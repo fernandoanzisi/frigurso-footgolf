@@ -1,4 +1,4 @@
-const CACHE = 'frigurso-v1797209636'
+const CACHE = 'frigurso-v1797209968'
 // Rutas relativas a donde vive el SW: en GitHub Pages la app está en /frigurso-footgolf/, no en la raíz.
 const BASE = new URL('./', self.location).pathname
 const PRECACHE = ['./', './index.html', './icon-192.png', './icon-512.png', './manifest.json', 'https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css', 'https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.woff2']
@@ -39,7 +39,7 @@ self.addEventListener('fetch', e => {
         const clone = res.clone()
         caches.open(CACHE).then(c => c.put(e.request, clone))
         return res
-      }).catch(() => caches.match(e.request))
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
     )
     return
   }
